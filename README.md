@@ -65,6 +65,43 @@ Jika sudah terpasang dan repo diperbarui, cukup:
 cd ~/.config/opencode/skills/gambar2d3d && git pull
 ```
 
+## Cara memasang di Claude
+
+Gunakan **ZIP ringan** `gambar2d3d-claude.zip` (63 KB; struktur sudah
+benar: `gambar2d3d/SKILL.md` langsung di dalam folder).
+
+**A. Claude Code (terminal / desktop app)** — ikuti lokasi resmi
+`~/.claude/skills/` (personal, semua proyek) atau `.claude/skills/`
+(per proyek):
+
+```bash
+# personal
+mkdir -p ~/.claude/skills
+unzip gambar2d3d-claude.zip -d ~/.claude/skills/
+# hasil: ~/.claude/skills/gambar2d3d/SKILL.md
+
+# atau per proyek
+unzip gambar2d3d-claude.zip -d /path/proyek/.claude/skills/
+```
+
+Panggil dengan `/gambar2d3d` atau permintaan alami
+("gambar kubus isometrik dengan label sisi").
+
+**B. Claude web / Cowork / cloud session (akun claude.ai)** — sesi ini
+**tidak** membaca `~/.claude/skills/` di mesin Anda; skill dibaca dari
+akun claude.ai. Buka **claude.ai → Customize → Skills**
+(`claude.ai/customize/skills/yours`), tambahkan isi
+`gambar2d3d-claude.zip`. Di sesi ini folder skill read-only —
+`SKILL.md` sudah mengarahkan semua `--out` ke `/mnt/user-data/outputs/`
+lalu menampilkan hasilnya.
+
+**Syarat lingkungan Claude:** `python3` + `numpy`, `Pillow`, `sympy`.
+Tanpa Chrome, keterangan rumus LaTeX tampil sebagai teks biasa — normal;
+2 tes LaTeX otomatis SKIP (`46 lulus + 2 dilewati`, bukan gagal).
+
+**Verifikasi:** minta *"gambar bola sepak"* atau ketik `/gambar2d3d` —
+bila gambar muncul, skill sudah terpasang.
+
 ## Dua varian
 
 | Varian | Isi | Untuk |
