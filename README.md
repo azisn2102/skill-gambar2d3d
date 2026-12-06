@@ -68,7 +68,8 @@ cd ~/.config/opencode/skills/gambar2d3d && git pull
 ## Cara memasang di Claude
 
 Gunakan **ZIP ringan** `gambar2d3d-claude.zip` (63 KB; struktur sudah
-benar: `gambar2d3d/SKILL.md` langsung di dalam folder).
+benar: `gambar2d3d/SKILL.md` langsung di dalam folder). Unduh dari:
+https://github.com/azisn2102/skill-gambar2d3d/releases/download/v1.0/gambar2d3d-claude.zip
 
 **A. Claude Code (terminal / desktop app)** — ikuti lokasi resmi
 `~/.claude/skills/` (personal, semua proyek) atau `.claude/skills/`
@@ -108,6 +109,10 @@ bila gambar muncul, skill sudah terpasang.
 |---|---|---|
 | **Repo ini (lengkap)** | + `vendor/` (KaTeX), `laporan/`, `.gitignore`, `README.md` | **OpenCode** — rumus LaTeX penuh via Chrome headless |
 | **ZIP ringan `gambar2d3d-claude.zip`** | hanya `SKILL.md`, `scripts/`, `references/` (puluhan KB) | **Claude** — folder skill read-only, output ke `/mnt/user-data/outputs/`; tanpa Chrome rumus jatuh ke teks biasa (2 tes LaTeX otomatis SKIP) |
+
+**Unduh ZIP ringan (publik):**
+https://github.com/azisn2102/skill-gambar2d3d/releases/download/v1.0/gambar2d3d-claude.zip
+(juga tersedia di halaman [Releases](https://github.com/azisn2102/skill-gambar2d3d/releases)).
 
 ZIP ringan dibuat dari repo ini dengan membuang `vendor/`, `laporan/`,
 `.gitignore`, dan `README.md` — strukturnya `gambar2d3d/SKILL.md` langsung
