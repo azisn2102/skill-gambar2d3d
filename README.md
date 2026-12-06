@@ -52,7 +52,7 @@ lalu menautkannya (symlink) ke `~/.claude/skills/` dan
 | **Claude Code** | unzip ke `~/.claude/skills/` (personal) atau `.claude/skills/` (proyek) | `/gambar2d3d` |
 | **ChatGPT & Codex** | folder di `~/.agents/skills/` (user) atau `.agents/skills/` (repo); ChatGPT desktop: menu Skills | `@` / `$gambar2d3d`, `/skills` |
 | **Manus** (manus.im) | **Skills → + Add → Import from GitHub** → tempel URL repo ini (syarat Manus: `SKILL.md` di root ✓); atau unggah ZIP di dialog yang sama | `/gambar2d3d` |
-| **Claude web / Cowork** | unggah `gambar2d3d-claude.zip` di claude.ai → Customize → Skills; output otomatis ke `/mnt/user-data/outputs/` (sudah diatur `SKILL.md`) | otomatis / `@gambar2d3d` |
+| **Claude web / Cowork** | unggah `gambar2d3d-skill.zip` di claude.ai → Customize → Skills; output otomatis ke `/mnt/user-data/outputs/` (sudah diatur `SKILL.md`) | otomatis / `@gambar2d3d` |
 
 Per proyek: taruh folder `gambar2d3d/` di lokasi proyek masing-masing alat
 (`.opencode/skills/`, `.claude/skills/`, `.agents/skills/` — OpenCode
@@ -74,7 +74,7 @@ hanya `SKILL.md`, `scripts/`, `references/` (tanpa `vendor/`, `laporan/`,
 `.git*`) — struktur `gambar2d3d/SKILL.md` langsung di dalam folder.
 
 **Unduh (publik):**
-https://github.com/azisn2102/skill-gambar2d3d/releases/download/v1.0/gambar2d3d-claude.zip
+https://github.com/azisn2102/skill-gambar2d3d/releases/download/v1.0/gambar2d3d-skill.zip
 (juga di halaman [Releases](https://github.com/azisn2102/skill-gambar2d3d/releases)).
 
 ZIP ini untuk unggah lewat UI (**claude.ai → Customize → Skills**,
