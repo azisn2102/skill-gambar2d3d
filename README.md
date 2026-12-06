@@ -21,6 +21,50 @@ painter's algorithm, shading Lambert — memakai hanya **Pillow + numpy**
 | `vendor/` | KaTeX + font (untuk render offline) |
 | `laporan/` | `LAPORAN-PENGUJIAN.md`, `hasil-uji.txt` (48/48), `daftar-file.txt` |
 
+## Cara memasang
+
+**Prasyarat:** Python 3 dengan paket `numpy`, `Pillow`, `sympy`.
+KaTeX sudah di-vendor (`vendor/`), tetapi render rumus LaTeX memakai
+**Chrome/Chromium headless** — bila tidak ada, skill otomatis jatuh ke
+teks biasa (tidak fatal).
+
+**1. Pasang global** (tersedia di semua sesi OpenCode — cara ini yang
+dipakai di mesin asal):
+
+```bash
+git clone https://github.com/azisn2102/skill-gambar2d3d.git \
+  ~/.config/opencode/skills/gambar2d3d
+```
+
+**2. Atau pasang per-proyek** (hanya di dalam satu proyek):
+
+```bash
+cd /path/proyek
+git clone https://github.com/azisn2102/skill-gambar2d3d.git \
+  .opencode/skills/gambar2d3d
+```
+
+Lokasi kompatibel lain yang juga dikenali OpenCode:
+`~/.claude/skills/gambar2d3d`, `~/.agents/skills/gambar2d3d`.
+
+**3. Verifikasi pemasangan:**
+
+```bash
+cd ~/.config/opencode/skills/gambar2d3d/scripts
+python3 uji.py        # harus: 48/48 lulus
+```
+
+**4. Pakai:** skill terdaftar dengan ID **`gambar2d3d`** (ID mengikuti
+nama folder — jangan ganti nama folder). OpenCode akan menawarkannya
+otomatis bila relevan; sebut `@gambar2d3d` untuk memanggil eksplisit.
+Contoh perintah ke agen: *"gambar kubus isometrik dengan label sisi"*.
+
+Jika sudah terpasang dan repo diperbarui, cukup:
+
+```bash
+cd ~/.config/opencode/skills/gambar2d3d && git pull
+```
+
 ## Menjalankan uji
 
 ```bash
