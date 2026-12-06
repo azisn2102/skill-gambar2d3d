@@ -1,0 +1,90 @@
+Daftar file pengujian skill gambar-objek-2d-3d (6 Des 2026, sesi 4)
+==========================================================
+
+[SAMPEL] gambar-objek-2d-3d/
+  2d
+  3d
+  bola-sepak
+  cangkir
+  grafik
+  lembar-2d.png
+  lembar-3d.png
+  lembar-proyeksi.png
+  lembar-transformasi.png
+
+  gambar-objek-2d-3d/2d:
+    bangun_belah_ketupat.png
+    bangun_elips.png
+    bangun_jajar_genjang.png
+    bangun_layang_layang.png
+    bangun_lingkaran.png
+    bangun_persegi.png
+    bangun_persegi_panjang.png
+    bangun_poligon.png
+    bangun_segitiga.png
+    bangun_trapesium.png
+    demo_dilatasi_segitiga.png
+    demo_komposisi_jajar_genjang.png
+    demo_refleksi_persegi.png
+    demo_rotasi_persegi.png
+    demo_translasi_jajar_genjang.png
+
+  gambar-objek-2d-3d/3d:
+    balok.png
+    bola.png
+    bola_sepak.png
+    cangkir.png
+    gelas.png
+    kerucut.png
+    kubus.png
+    limas.png
+    limas_segim.png
+    mode_kerucut_keduanya.png
+    mode_kubus_wireframe.png
+    mode_tabung_wireframe.png
+    prisma.png
+    prisma_segim.png
+    proyeksi_kubus_atas.png
+    proyeksi_kubus_depan.png
+    proyeksi_kubus_dimetri.png
+    proyeksi_kubus_isometrik.png
+    proyeksi_kubus_perspektif.png
+    proyeksi_kubus_sisi.png
+    tabung.png
+    transformasi_balok.png
+    transformasi_kubus.png
+    transformasi_prisma.png
+
+  gambar-objek-2d-3d/bola-sepak:
+    bola_sepak_cahaya.png
+    bola_sepak_jahitan.png
+    bola_sepak_rapat.png
+    bola_sepak_rotasi.png
+    bola_sepak_wireframe.png
+    lembar-bola-sepak.png
+
+  gambar-objek-2d-3d/cangkir:
+    cangkir_cahaya.png
+    cangkir_kopi.png
+    cangkir_kopi_perspektif.png
+    cangkir_kosong.png
+    cangkir_perspektif_kuat.png
+    cangkir_teh.png
+    cangkir_wireframe.png
+    gelas_teh.png
+    gelas_teh_perspektif.png
+    lembar-cangkir.png
+
+  gambar-objek-2d-3d/grafik:
+    grafik_1.png
+    grafik_2.png
+    grafik_3.png
+    grafik_4.png
+    grafik_5.png
+    grafik_6.png
+    lembar-grafik.png
+
+[PENGUJIAN] uji-skill-gambar-2d-3d/
+  LAPORAN-PENGUJIAN.md
+  daftar-file.txt
+  hasil-uji.txt

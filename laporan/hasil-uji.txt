@@ -1,0 +1,52 @@
+Hasil uji otomatis skill gambar2d3d
+============================================================
+[PASS] 2D: rotasi 90° memetakan (1,0) ke (0,1)
+[PASS] 2D: matriks rotasi ortogonal (RᵀR = I, det = +1)
+[PASS] 2D: rotasi searah jarum jam = negatif (matriks R(-θ))
+[PASS] 2D: rotasi berpusat (a,b) mempertahankan titik pusat
+[PASS] 2D: translasi mempertahankan jarak (isometri)
+[PASS] 2D: dilatasi faktor s memperbesar jarak s× dan luas s²×
+[PASS] 2D: refleksi involutif (M² = I) dan det = -1
+[PASS] 2D: komposisi A lalu B = B·A (urutan perkalian benar)
+[PASS] 2D: rotasi memakai identitas trigonometri cos²+sin² = 1 (panjang sisi tetap)
+[PASS] 2D: luas shoelace = rumus analitik (persegi, segitiga siku, trapesium, lingkaran)
+[PASS] 2D: keliling poligon beraturan = n·2R·sin(π/n)
+[PASS] 2D: segitiga melanggar ketentuan ditolak
+[PASS] 2D: semua pembangun bangun datar menghasilkan poligon valid
+[PASS] 3D: rotasi_z 90° memetakan (1,0,0) ke (0,1,0)
+[PASS] 3D: matriks rotasi 3D ortogonal, det = +1
+[PASS] 3D: rotasi 3D TIDAK komutatif (urutan penting)
+[PASS] 3D: rotasi_euler = Rz lalu Ry lalu Rx (urutan kiri-ke-kanan)
+[PASS] 3D: dilatasi s memperbesar jarak s× dan volume s³×
+[PASS] 3D: translasi + rotasi komposisi konsisten dengan penerapan berurutan
+[PASS] 3D: semua pembangun bangun ruang valid (winding luar, ada isinya)
+[PASS] 3D: cangkir & gelas berongga valid (watertight, volume analitik, isi)
+[PASS] 3D: volume vs rumus analitik (kubus, balok, limas, prisma, kerucut, tabung, bola)
+[PASS] 3D: look_at memusatkan kamera di origin & arah pandang -Z
+[PASS] 3D: proyeksi ortografik = rumus Wikipedia (bx = sx·ax + cx)
+[PASS] 3D: proyeksi perspektif memakai pembagian koordinat homogen (x/z, y/z)
+[PASS] 3D: benda lebih jauh tampak lebih kecil (skala ∝ 1/jarak)
+[PASS] 3D: sudut pandang kamera berkaitan dengan fov (α = 2·arctan(1/e_z))
+[PASS] 3D: fov memengaruhi jarak kamera perspektif (telefoto vs kuat)
+[PASS] 3D: proyeksi isometrik memakai yaw 45° & pitch arctan(1/√2)
+[PASS] 3D: sumbu isometrik sama pendeknya (koreksi foreshortening)
+[PASS] 3D: pipeline tanpa NaN dan semua wajah lolos culling menghadap kamera
+[PASS] 3D: back-face culling kubus = 3 wajah terlihat, 9 tepi terlihat, 3 tersembunyi
+[PASS] 3D: painter's algorithm mengurutkan wajah jauh -> dekat
+[PASS] 3D: titik tambahan (sumbu) terpetakan konsisten dengan gambar utama
+[PASS] 3D: rotasi objek mengubah wajah yang terlihat (bukan gambar statis)
+[PASS] render: semua bangun 3D tergambar (shaded & wireframe, semua proyeksi)
+[PASS] render: semua bangun datar & semua demo transformasi tergambar
+[PASS] render: CLI render3d & render2d berjalan tanpa galat
+[PASS] LaTeX: semua rumus bangun (rumus_tex) ter-render KaTeX
+[PASS] LaTeX: rumus rusak mengembalikan None (fallback teks aman)
+[PASS] grafik: kuadrat tergambar, akar x²-4 = ±2 tepat
+[PASS] grafik: diskontinuitas (tan, 1/x) dipotong tanpa galat
+[PASS] grafik: notasi 2x, pecahan, dan judul LaTeX diterima
+[PASS] render: CLI grafik.py & latex.py berjalan tanpa galat
+[PASS] bola sepak: pola truncated icosahedron (12 pentagon + 20 heksagon)
+[PASS] bola sepak: semua titik pada permukaan bola, tertutup rapat, jahitan tipis
+[PASS] bola sepak: panel hitam & putih tergambar, siluet bulat & cahaya benar
+[PASS] bola sepak: CLI --set celah & --cahaya berjalan
+
+HASIL: 48/48 lulus, 0 gagal
