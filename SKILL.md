@@ -1,13 +1,32 @@
 ---
 name: gambar2d3d
-description: Membuat gambar objek 2D (bangun datar) dan 3D (bangun ruang) dari nol memakai matematika - matriks transformasi (translasi, rotasi, dilatasi/skala, refleksi, geser), trigonometri, koordinat homogen, posisi & orientasi kamera (yaw/pitch/look-at), proyeksi isometrik/ortografik/perspektif, back-face culling, painter's algorithm, shading Lambert, grafik fungsi (mis. x^2, sin x) dengan grid/sumbu/akar, dan penulisan rumus LaTeX rapi memakai KaTeX. Gunakan saat diminta menggambar/mengerender/membuat ilustrasi bangun ruang (kubus, balok, limas, prisma, kerucut, tabung, bola, bola sepak hitam-putih truncated icosahedron, cangkir/gelas berongga dengan isi kopi/teh & pegangan), bangun datar (segitiga, persegi, trapesium, lingkaran, poligon), grafik/plot fungsi matematika, diagram proyeksi 3D, demonstrasi transformasi geometri, rumus LaTeX/KaTeX, jaring-jaring atau denah, atau saat pengguna minta menguji/melanjutkan/mengoreksi skill ini.
+description: Membuat gambar 2D (bangun datar) dan 3D (bangun ruang) dari nol memakai matematika - matriks transformasi, trigonometri, koordinat homogen, proyeksi isometrik/ortografik/perspektif, culling, painter's algorithm, shading Lambert - plus grafik fungsi dan rumus LaTeX rapi. Gunakan saat diminta menggambar/mengerender ilustrasi bangun datar & ruang (termasuk bola sepak, cangkir/gelas), grafik/plot fungsi matematika, diagram proyeksi 3D, demonstrasi transformasi geometri, jaring-jaring/denah, atau rumus LaTeX.
 ---
 
 # Gambar Objek 2D & 3D
 
 Semua gambar dihasilkan dari matematika (matriks + trigonometri), bukan dari
 pustaka gambar jadi. Tidak butuh matplotlib/GPU - hanya `python3`, `numpy`,
-`Pillow` (sudah terpasang di mesin ini).
+`Pillow` (plus `sympy` untuk `grafik.py`).
+
+## Folder output (penting)
+
+- **Di Claude**: folder skill bersifat **read-only**. Selalu simpan hasil
+  `--out` ke **`/mnt/user-data/outputs/`** (buat foldernya bila belum ada),
+  lalu tampilkan hasilnya ke pengguna. **Jangan pernah** menulis ke dalam
+  folder skill.
+- **Di OpenCode / lingkungan lain**: pakai folder kerja yang diizinkan
+  (folder proyek atau `/tmp`).
+
+Contoh perintah yang benar untuk Claude:
+
+```bash
+python3 scripts/render3d.py kubus --set s=4 --proyeksi isometrik \
+  --out /mnt/user-data/outputs/kubus.png --resolusi 600x600
+python3 scripts/grafik.py --f "x^2 - 4" --x -6,6 \
+  --judul "Kuadrat" --out /mnt/user-data/outputs/kuadrat.png
+python3 scripts/render3d.py bola_sepak --out /mnt/user-data/outputs/bola.png
+```
 
 ## Alur kerja
 
@@ -55,10 +74,13 @@ pustaka gambar jadi. Tidak butuh matplotlib/GPU - hanya `python3`, `numpy`,
    `latex.gambar(tex, ukuran)` → PIL RGBA; `latex.tempel(kanvas, xy, tex)`.
    Kotak keterangan semua bangun (2D & 3D) otomatis memakai LaTeX
    (`rumus_tex`/`catatan_tex` di `geom.py`) dan jatuh ke teks biasa bila
-   KaTeX/Chrome tidak ada.
+   KaTeX/Chrome tidak ada. **Lingkungan tanpa Chrome (mis. paket ringan):
+   keterangan rumus tampil sebagai teks biasa — itu normal, bukan kesalahan;
+   jangan berusaha "memperbaikinya".**
 5. **Uji**: `python3 scripts/uji.py` (48 tes: matriks, trigonometri, volume,
    kamera, proyeksi, culling, render, LaTeX, grafik, bola sepak, cangkir/gelas, fov). `--cepat` = lewati uji render.
-   `--keluar FILE` menyimpan ringkasan ke file.
+   `--keluar FILE` menyimpan ringkasan ke file. Tanpa Chrome, 2 tes LaTeX
+   otomatis **SKIP** (46 lulus + 2 dilewati, bukan gagal).
 6. **Galeri sampel**: `python3 scripts/galeri.py --keluar <folder>` membuat
    39 gambar + 4 lembar rangkum (2d/, 3d/, lembar-*.png). Sampel varian
    khusus ada di `bola-sepak/` (6) dan `cangkir/` (10: 6 isometrik,
@@ -80,7 +102,7 @@ pustaka gambar jadi. Tidak butuh matplotlib/GPU - hanya `python3`, `numpy`,
 | `scripts/latex.py` | render rumus LaTeX -> PNG transparan (KaTeX + Chrome headless, cache & batch) |
 | `scripts/uji.py` | 48 tes otomatis |
 | `scripts/galeri.py` | generator galeri sampel + lembar rangkum |
-| `vendor/node_modules/katex/` | pustaka KaTeX (CSS+JS+font) dipakai `latex.py`, tanpa unduhan daring |
+| `vendor/node_modules/katex/` | pustaka KaTeX (CSS+JS+font) dipakai `latex.py`, tanpa unduhan daring — **hanya di paket lengkap**; paket ringan tanpa Chrome tidak memerlukannya |
 | `references/matematika.md` | rumus & penjelasan (matriks, trigonometri, proyeksi) |
 | `references/katalog-bangun.md` | parameter + rumus tiap bangun |
 | `references/sumber-riset.md` | daftar sumber internet yang diriset |
@@ -118,8 +140,8 @@ pustaka gambar jadi. Tidak butuh matplotlib/GPU - hanya `python3`, `numpy`,
    tertentu (mis. ⁴⁄₃) bergantung dukungan font.
 7. Mesin ini **tanpa `pip`** dan **matplotlib rusak** (modul `six` hilang) -
    karena itu semua renderer memakai Pillow. Jangan menambah dependensi baru
-   tanpa memastikan bisa dipasang. (Sympy sudah terpasang dan dipakai
-   `grafik.py` untuk mengurai ekspresi.)
+   tanpa memastikan bisa dipasang. (`sympy` dipakai `grafik.py` untuk
+   mengurai ekspresi — pastikan terpasang di lingkungan tujuan.)
 8. **LaTeX butuh Chrome headless** (cache Playwright) + KaTeX di `vendor/`;
    tanpa keduanya semua rumus otomatis jatuh ke teks biasa - bukan galat.
    Render pertama ±1,3 dtk (rilis Chrome), sesudahnya `latex.py` mem-batch

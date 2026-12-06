@@ -65,6 +65,17 @@ Jika sudah terpasang dan repo diperbarui, cukup:
 cd ~/.config/opencode/skills/gambar2d3d && git pull
 ```
 
+## Dua varian
+
+| Varian | Isi | Untuk |
+|---|---|---|
+| **Repo ini (lengkap)** | + `vendor/` (KaTeX), `laporan/`, `.gitignore`, `README.md` | **OpenCode** — rumus LaTeX penuh via Chrome headless |
+| **ZIP ringan `gambar2d3d-claude.zip`** | hanya `SKILL.md`, `scripts/`, `references/` (puluhan KB) | **Claude** — folder skill read-only, output ke `/mnt/user-data/outputs/`; tanpa Chrome rumus jatuh ke teks biasa (2 tes LaTeX otomatis SKIP) |
+
+ZIP ringan dibuat dari repo ini dengan membuang `vendor/`, `laporan/`,
+`.gitignore`, dan `README.md` — strukturnya `gambar2d3d/SKILL.md` langsung
+di dalam folder.
+
 ## Menjalankan uji
 
 ```bash

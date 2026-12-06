@@ -26,6 +26,15 @@ HASIL = []
 DAFTAR = []          # diisi oleh dekorator @uji, urut sesuai deklarasi
 
 
+class Lewati(Exception):
+    """Dilewat karena kondisi lingkungan tidak tersedia (bukan kegagalan)."""
+
+
+def lewati(alasan: str):
+    """Panggil di dalam tes untuk menandainya SKIP/LEWAT."""
+    raise Lewati(alasan)
+
+
 def uji(nama):
     """Dekorator: daftarkan fungsi tes bernama `nama`."""
     def wrap(fn):
@@ -34,6 +43,9 @@ def uji(nama):
                 fn()
                 HASIL.append((nama, True, ""))
                 print(f"  PASS  {nama}")
+            except Lewati as e:
+                HASIL.append((nama, "LEWAT", str(e)))
+                print(f"  SKIP  {nama}  -> {e}")
             except Exception as e:  # noqa: BLE001
                 msg = f"{type(e).__name__}: {e}"
                 HASIL.append((nama, False, msg))
@@ -516,7 +528,8 @@ def _():
 @uji("LaTeX: semua rumus bangun (rumus_tex) ter-render KaTeX")
 def _():
     import latex as Lx
-    assert Lx.tersedia(), "KaTeX/Chrome tidak tersedia"
+    if not Lx.tersedia():
+        lewati("KaTeX/Chrome tidak tersedia (keterangan rumus jatuh ke teks biasa)")
     texs = []
     for kumpulan in (G.BANGUN_2D, G.BANGUN_3D):
         for n in kumpulan:
@@ -533,7 +546,8 @@ def _():
 @uji("LaTeX: rumus rusak mengembalikan None (fallback teks aman)")
 def _():
     import latex as Lx
-    assert Lx.tersedia()
+    if not Lx.tersedia():
+        lewati("KaTeX/Chrome tidak tersedia (fallback teks tidak teruji di sini)")
     assert Lx.gambar(r"\frac{1}") is None
     assert Lx.gambar(r"\text{bukan rumus } x^2") is not None
 
@@ -808,19 +822,23 @@ def main():
     for f in fungs:
         f()
 
-    ok = sum(1 for _, l, _ in HASIL if l)
-    gagal = [h for h in HASIL if not h[1]]
-    ringk = f"\nHASIL: {ok}/{len(HASIL)} lulus, {len(gagal)} gagal\n"
+    ok = sum(1 for _, l, _ in HASIL if l is True)
+    lewat = [h for h in HASIL if h[1] == "LEWAT"]
+    gagal = [h for h in HASIL if h[1] is False]
+    ringk = (f"\nHASIL: {ok}/{len(HASIL)} lulus, {len(lewat)} dilewati, "
+             f"{len(gagal)} gagal\n")
     for n, _, m in gagal:
         ringk += f"  GAGAL: {n} -> {m}\n"
+    for n, _, m in lewat:
+        ringk += f"  LEWAT: {n} -> {m}\n"
     print(ringk)
     if a.keluar:
         with open(a.keluar, "w", encoding="utf-8") as fh:
             fh.write("Hasil uji otomatis skill gambar2d3d\n")
             fh.write("=" * 60 + "\n")
             for n, l, m in HASIL:
-                fh.write(f"[{'PASS' if l else 'FAIL'}] {n}"
-                         + (f"  -> {m}" if m else "") + "\n")
+                t = "PASS" if l is True else ("SKIP" if l == "LEWAT" else "FAIL")
+                fh.write(f"[{t}] {n}" + (f"  -> {m}" if m else "") + "\n")
             fh.write(ringk)
     return 0 if not gagal else 1
 
